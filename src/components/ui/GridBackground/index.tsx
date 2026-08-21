@@ -1,60 +1,25 @@
-import React from 'react';
-import { cn } from '@/shared/utils';
-
-interface GridBackgroundProps {
-  className?: string;
-  children?: React.ReactNode;
+/**
+ * The modular grid, drawn as four columns of hairlines across the page width.
+ * Purely decorative — it sits behind the content and never takes pointer
+ * events.
+ *
+ * Fixed rather than absolute: the pattern is vertical-only, so a viewport-sized
+ * layer looks identical to one stretched over the whole document while painting
+ * a fraction of the area — the document-tall version repainted a ~6000px
+ * gradient on every scroll frame.
+ */
+export function GridBackground() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-0 mx-auto max-w-page"
+      style={{
+        backgroundImage:
+          'repeating-linear-gradient(to right, color-mix(in srgb, var(--color-text) 6%, transparent) 0 1px, transparent 1px 25%)',
+        backgroundSize: '100% 100%',
+      }}
+    />
+  );
 }
-
-export const GridBackground: React.FC<GridBackgroundProps> = ({
-  className,
-  children,
-}) => {
-  return (
-    <div
-      className={cn(
-        'fixed inset-0 w-full h-full pointer-events-none z-0',
-        className
-      )}
-    >
-      <div className="absolute inset-0 w-full h-full bg-grid-light dark:bg-grid-dark [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_80%)]" />
-      {children}
-    </div>
-  );
-};
-
-export const GridSmallBackground: React.FC<GridBackgroundProps> = ({
-  className,
-  children,
-}) => {
-  return (
-    <div
-      className={cn(
-        'fixed inset-0 w-full h-full bg-bg-1-light dark:bg-bg-1',
-        className
-      )}
-    >
-      <div className="absolute inset-0 w-full h-full bg-grid-small-light dark:bg-grid-small-dark [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_80%)]" />
-      {children}
-    </div>
-  );
-};
-
-export const DotBackground: React.FC<GridBackgroundProps> = ({
-  className,
-  children,
-}) => {
-  return (
-    <div
-      className={cn(
-        'fixed inset-0 w-full h-full bg-bg-1-light dark:bg-bg-1',
-        className
-      )}
-    >
-      <div className="absolute inset-0 w-full h-full bg-dot-light dark:bg-dot-dark [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_80%)]" />
-      {children}
-    </div>
-  );
-};
 
 export default GridBackground;

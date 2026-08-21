@@ -1,32 +1,38 @@
 import type { Metadata } from 'next';
 import { PageContent } from '@/components/PageContent';
+import { FAQ_ITEMS } from '@/data';
 
 export const metadata: Metadata = {
   title: 'Home',
-  description: 'Guia connects businesses with exceptional remote talent from the Philippines. Access top-tier VA engineers and professionals at up to 70% cost savings. Join 150+ happy clients with 95% retention rate.',
+  description:
+    'A $60,000 seat, rebuilt for $18,000. Guia staffs Philippine-based engineers, technical VAs and admin professionals who keep your hours and report into your team — month to month, onboarding in 15–20 business days.',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Guia - Your Remote Team Partner',
-    description: 'Connect with reliable VA engineers and remote professionals in the Philippines. Save up to 70% on costs while accessing top-tier talent.',
+    title: 'Guia — A $60,000 seat, rebuilt for $18,000',
+    description:
+      'Philippine-based engineers and operators who keep your hours and report into your team. Same scope of work, up to 70% off payroll.',
     url: 'https://guia.team',
     images: [
       {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Guia Virtual Assistant Services',
+        alt: 'Guia — remote staffing from the Philippines',
       },
     ],
   },
 };
 
 export default function Home() {
-  const structuredData = {
+  const organisation = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Guia',
     url: 'https://guia.team',
     logo: 'https://guia.team/guia-logo.png',
-    description: 'Premium virtual assistant and remote staffing services from the Philippines',
+    description:
+      'Remote staffing from the Philippines: engineers, technical virtual assistants and admin professionals placed on your working day, month to month.',
+    email: 'guia.va.team@gmail.com',
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'PH',
@@ -34,14 +40,9 @@ export default function Home() {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Service',
+      email: 'guia.va.team@gmail.com',
       availableLanguage: ['English'],
     },
-    sameAs: [
-      // Add your social media URLs here
-      // 'https://facebook.com/guia',
-      // 'https://linkedin.com/company/guia',
-      // 'https://twitter.com/guia',
-    ],
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '4.9',
@@ -52,16 +53,27 @@ export default function Home() {
     offers: {
       '@type': 'AggregateOffer',
       priceCurrency: 'USD',
-      description: 'Virtual Assistant and Remote Staffing Services',
+      description: 'Remote engineering seats, technical virtual assistance and specialised services',
     },
+  };
+
+  const faqPage = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPage) }} />
       <PageContent />
     </>
   );

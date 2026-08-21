@@ -1,23 +1,40 @@
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
+import { Barlow, Barlow_Condensed } from 'next/font/google';
 import { Providers } from '@/components/Providers';
 
 import '@/shared/styles/globals.scss';
 
-const poppins = Poppins({ 
+const barlow = Barlow({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-body',
+  display: 'swap',
+});
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-heading',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://guia.team'),
   title: {
-    default: 'Guia - Premium Virtual Assistant Services from the Philippines',
+    default: 'Guia — Remote engineers and operators from the Philippines',
     template: '%s | Guia',
   },
-  description: 'Connect with reliable VA engineers and remote professionals in the Philippines. Save up to 70% on costs while accessing top-tier talent. 95% client retention rate.',
-  keywords: ['virtual assistant', 'VA services', 'remote staffing', 'Philippines VA', 'remote professionals', 'offshore staffing', 'virtual employees'],
+  description:
+    'Guia staffs Philippine-based engineers, technical VAs and admin professionals who keep your hours and report into your team. Same scope of work, up to 70% off payroll. Month to month, onboarding in 15–20 business days.',
+  keywords: [
+    'remote staffing',
+    'Philippines remote team',
+    'offshore engineers',
+    'technical virtual assistant',
+    'virtual assistant Philippines',
+    'remote developers',
+    'staffing costs',
+  ],
   authors: [{ name: 'Guia' }],
   creator: 'Guia',
   publisher: 'Guia',
@@ -31,21 +48,23 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://guia.team',
     siteName: 'Guia',
-    title: 'Guia - Premium Virtual Assistant Services from the Philippines',
-    description: 'Connect with reliable VA engineers and remote professionals in the Philippines. Save up to 70% on costs while accessing top-tier talent.',
+    title: 'Guia — A $60,000 seat, rebuilt for $18,000',
+    description:
+      'Philippine-based engineers and operators who keep your hours and report into your team. Same scope of work, up to 70% off payroll.',
     images: [
       {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Guia - Virtual Assistant Services',
+        alt: 'Guia — remote staffing from the Philippines',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Guia - Premium Virtual Assistant Services from the Philippines',
-    description: 'Connect with reliable VA engineers and remote professionals in the Philippines. Save up to 70% on costs.',
+    title: 'Guia — A $60,000 seat, rebuilt for $18,000',
+    description:
+      'Philippine-based engineers and operators who keep your hours and report into your team. Up to 70% off payroll.',
     images: ['/images/twitter-image.jpg'],
     creator: '@guia',
   },
@@ -62,8 +81,6 @@ export const metadata: Metadata = {
   },
   verification: {
     google: 'your-google-verification-code',
-    // yandex: 'your-yandex-verification-code',
-    // bing: 'your-bing-verification-code',
   },
 };
 
@@ -73,7 +90,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -83,16 +100,18 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                const theme = localStorage.getItem('theme') || 'light';
-                if (theme === 'dark') {
-                  document.documentElement.classList.add('dark');
-                }
+                try {
+                  var theme = localStorage.getItem('theme') || 'light';
+                  if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  }
+                } catch (e) {}
               })();
             `,
           }}
         />
       </head>
-      <body className={poppins.className}>
+      <body>
         <Providers>{children}</Providers>
       </body>
     </html>

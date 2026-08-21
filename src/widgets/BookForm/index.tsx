@@ -1,102 +1,129 @@
 'use client';
-import { useRouter } from 'next/navigation';
-import { FC, FormEvent, useState } from 'react';
 
-import { BOOK_FORM_DEFAULT_STATE, INPUT_FIELDS, RADIO_FIELDS } from '@/data';
+import Link from 'next/link';
+import { FormEvent, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 
-//components
-import Button from '@/components/ui/Button';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/RadioGroup';
+import Marks from '@/components/ui/Marks';
+import { BOOK_FORM_DEFAULT_STATE, CONTACT_EMAIL, INPUT_FIELDS, RADIO_FIELDS } from '@/data';
 
-interface Props {}
-
-const Index: FC<Props> = () => {
+export default function BookForm() {
   const [form, setForm] = useState(BOOK_FORM_DEFAULT_STATE);
-  const { push } = useRouter();
+  const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e: any) => {
-    e.preventDefault()
-    console.log(form)
-  }
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    // No backend yet — the submission is handed to the mail client so nothing
+    // is lost while an endpoint is wired up.
+    const lines = Object.entries(form).map(([key, value]) => `${key.replace(/^_/, '')}: ${value}`);
+    const body = encodeURIComponent(lines.join('\n'));
+    const subject = encodeURIComponent(`Strategy call request — ${form.company || form.first}`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    setSent(true);
+  };
 
   return (
-    <div className="mx-auto max-w-[70vw] md:max-w-[85vw] px-[4vw] ">
-      <div className="relative">
-        <button
-          className=" group absolute left-0 top-[25%] z-10 box-content rounded-full bg-stone-800 p-[0.5vw] hover:bg-stone-800"
-          onClick={() => push('/')}
-        >
-          <svg
-            focusable="false"
-            className="h-[1.5vw] w-[1.5vw] md:h-[2.25vw] md:w-[2.25vw] fill-stone-400 transition group-hover:fill-stone-300"
-            viewBox="0 0 24 24"
-          >
-            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"></path>
-          </svg>
-        </button>
-        <h1 className="mb-[1.75vw] md:text-[4.6vw] md:mb-[2.25vw] text-center text-[3.5vw] font-bold leading-[100%]">Request form</h1>
+    <div className="u-wrap py-[clamp(32px,5vw,72px)]">
+      <Link href="/" className="btn btn-secondary btn-mark mb-[clamp(24px,4vw,44px)] inline-flex px-3 py-2 text-[11px]">
+        <ArrowLeft size={15} strokeWidth={1.5} />
+        Back to site
+      </Link>
+
+      <div className="mb-[clamp(28px,4vw,48px)] flex flex-wrap items-baseline justify-between gap-6">
+        <div>
+          <p className="u-kicker mb-3.5">request form</p>
+          <h1 className="u-h2">Tell us about the seat</h1>
+        </div>
+        <p className="ink-68 max-w-[42ch] text-[15px] leading-[1.6]">
+          Four questions and your details. We come back with a slate and a number — usually inside two business days.
+        </p>
       </div>
-      <form className="flex h-full flex-col items-center" onSubmit={handleSubmit}>
-        <div className="flex flex-wrap">
-          {RADIO_FIELDS.map((item) => (
-            <RadioGroup
-              onValueChange={(value) => setForm((prev) => ({ ...prev, [item.formKey]: value }))}
-              key={item.title}
-              className={`mb-[1.75vw] inline-block w-[calc(50%-1.75vw)] ${item.classes}`}
-              required={true}
+
+      <form onSubmit={handleSubmit} className="border-t border-ink">
+        <div className="grid gap-x-[clamp(20px,3vw,48px)] lg:grid-cols-2">
+          {RADIO_FIELDS.map((item, i) => (
+            <fieldset
+              key={item.formKey}
+              className={`pb-7 pt-[26px] ${i > 0 ? 'border-t border-divider' : ''} ${i === 1 ? 'lg:border-t-0' : ''}`}
             >
-              <h4 className="mb-[0.2vw] md:mb-[0.5vw] text-[1.3vw] md:text-[1.6vw] font-semibold">{item.title}</h4>
-              {item.radioArray.map((radio) => (
-                <div key={radio.value} className="flex items-center space-x-[0.65vw] md:space-x-[1vw] md:space-y-[0.3vw] font-[400]">
-                  <RadioGroupItem value={radio.value} id={radio.name} required={true} />
-                  <label htmlFor={radio.name} className="text-[1vw] md:text-[1.25vw] leading-[1.75vw]">
+              <legend className="u-heading mb-4 text-[clamp(19px,2vw,24px)] uppercase leading-[1.08]">
+                <span className="u-num mr-3">{String(i + 1).padStart(2, '0')}</span>
+                {item.title}
+              </legend>
+              <div className="flex flex-col gap-2.5">
+                {item.radioArray.map((radio) => (
+                  <label key={radio.value} className="radio">
+                    <input
+                      type="radio"
+                      name={item.formKey}
+                      value={radio.value}
+                      required
+                      checked={form[item.formKey as keyof typeof form] === radio.value}
+                      onChange={() => setForm((prev) => ({ ...prev, [item.formKey]: radio.value }))}
+                    />
+                    <span className="dot" />
                     {radio.name}
                   </label>
-                </div>
-              ))}
-            </RadioGroup>
-          ))}
-
-          <div className="w-full space-y-[2vw] text-[1.1vw]">
-            {INPUT_FIELDS.map((item) => (
-              <div key={item.label} className={`w-full ${item.classes}`}>
-                <label htmlFor={item.label} className="leading-[1.5] mb-[0.4vw] text-[1.2vw] md:text-[1.5vw] inline-block">
-                  {item.label}
-                </label>
-                <input
-                  onChange={({ target: { name, value } }) => setForm((prev) => ({ ...prev, [name]: value }))}
-                  type={item.type || 'text'}
-                  name={item.name}
-                  id={item.label}
-                  className="h-[3vw] md:h-[4vw] w-full appearance-none rounded-[0.25vw] border-[0.125vw] border-primary/80 bg-transparent px-[1vw] py-[0.8vw]"
-                  required={item.required}
-                />
+                ))}
               </div>
-            ))}
-            <div className="w-full">
-              <label className="leading-[1.5] mb-[0.4vw] text-[1.2vw] md:text-[1.5vw] inline-block" htmlFor="message">
-                Tell us about your project
-              </label>
-              <textarea
-                minLength={20}
-                maxLength={500}
+            </fieldset>
+          ))}
+        </div>
+
+        <div className="grid gap-x-[clamp(20px,3vw,48px)] gap-y-5 border-t border-divider pb-8 pt-[26px] sm:grid-cols-2">
+          {INPUT_FIELDS.map((item) => (
+            <div key={item.name} className="field">
+              <label htmlFor={item.name}>{item.label}</label>
+              <input
+                id={item.name}
+                name={item.name}
+                type={item.type || 'text'}
+                className="input"
+                required={item.required}
+                value={form[item.name as keyof typeof form] as string}
                 onChange={({ target: { name, value } }) => setForm((prev) => ({ ...prev, [name]: value }))}
-                id="message"
-                name="message"
-                className="min-h-[10vw] w-full resize-none border-[0.125vw] rounded-[0.125vw] text-[1.2vw] md:text-[1.5vw] border-primary/80 bg-transparent px-[0.8vw] py-[0.6vw]"
               />
             </div>
+          ))}
+          <div className="field sm:col-span-2">
+            <label htmlFor="message">Tell us about the work</label>
+            <textarea
+              id="message"
+              name="message"
+              className="input"
+              minLength={20}
+              maxLength={500}
+              value={form.message}
+              onChange={({ target: { name, value } }) => setForm((prev) => ({ ...prev, [name]: value }))}
+            />
           </div>
+        </div>
 
-          <Button
-            title="Submit"
-            type="submit"
-            classes="py-[1.2vw] px-[5vw] md:py-[1.6vw] md:px-[8vw] text-[1.1vw] md:text-[1.5vw] bg-bg-1/90 hover:bg-bg-1/80"
-            btnClasses="p-[0.2vw] md:p-[0.25vw] capitalize self-start mt-[2.5vw]"
-          />
+        <div className="flex flex-wrap items-center gap-5 border-t border-divider pt-7">
+          <button type="submit" className="btn btn-primary btn-mark blueprint px-[26px] py-[14px] text-[13px]">
+            Send request
+            <Marks />
+          </button>
+          <p className="ink-60 text-[13px]">
+            {sent ? (
+              <>
+                Your mail client is opening with the request. Nothing arrives?{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="u-link text-accent-700">
+                  Email us directly
+                </a>
+                .
+              </>
+            ) : (
+              <>
+                Prefer email?{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="u-link text-accent-700">
+                  {CONTACT_EMAIL}
+                </a>
+              </>
+            )}
+          </p>
         </div>
       </form>
     </div>
   );
-};
-export default Index;
+}

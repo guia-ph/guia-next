@@ -1,81 +1,74 @@
 /** @type {import('tailwindcss').Config} */
 
-const { default: flattenColorPalette } = require('tailwindcss/lib/util/flattenColorPalette');
+/* Colors, fonts and radii all resolve to the Industry tokens declared in
+   src/shared/styles/globals.scss, so a theme swap is a variable swap — no
+   `dark:` variants needed for anything token-driven. */
 
 module.exports = {
   darkMode: 'class',
-  content: ['src/components/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}', './src/**/*.{ts,tsx}'],
+  content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      screens: {
-        md: { max: '600px' },
-      },
       colors: {
-        primary: '#A8C5E8',
-        'primary-light': '#2563EB',
-        'bg-1': '#0F1419',
-        'bg-1-light': '#FFFFFF',
-        'bg-2': '#1E293B',
-        'bg-2-light': '#EFF6FF',
-        'text-1': '#E2E8F0',
-        'text-1-light': '#1E293B',
-        'gray-1': '#334155',
-        'gray-1-light': '#E2E8F0',
-        stroke: '#475569',
-        'stroke-light': '#CBD5E1',
+        bg: 'var(--color-bg)',
+        surface: 'var(--color-surface)',
+        ink: 'var(--color-text)',
+        divider: 'var(--color-divider)',
+        accent: {
+          DEFAULT: 'var(--color-accent)',
+          100: 'var(--color-accent-100)',
+          200: 'var(--color-accent-200)',
+          300: 'var(--color-accent-300)',
+          400: 'var(--color-accent-400)',
+          500: 'var(--color-accent-500)',
+          600: 'var(--color-accent-600)',
+          700: 'var(--color-accent-700)',
+          800: 'var(--color-accent-800)',
+          900: 'var(--color-accent-900)',
+        },
+        neutral: {
+          100: 'var(--color-neutral-100)',
+          200: 'var(--color-neutral-200)',
+          300: 'var(--color-neutral-300)',
+          400: 'var(--color-neutral-400)',
+          500: 'var(--color-neutral-500)',
+          600: 'var(--color-neutral-600)',
+          700: 'var(--color-neutral-700)',
+          800: 'var(--color-neutral-800)',
+          900: 'var(--color-neutral-900)',
+        },
       },
 
-      animation: {
-        aurora: 'aurora 60s linear infinite',
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
+      fontFamily: {
+        heading: ['var(--font-heading)'],
+        body: ['var(--font-body)'],
       },
 
-      keyframes: {
-        'accordion-down': {
-          from: { height: '0' },
-          to: { height: 'var(--radix-accordion-content-height)' },
-        },
-        'accordion-up': {
-          from: { height: 'var(--radix-accordion-content-height)' },
-          to: { height: '0' },
-        },
-        aurora: {
-          from: {
-            backgroundPosition: '50% 50%, 50% 50%',
-          },
-          to: {
-            backgroundPosition: '350% 50%, 350% 50%',
-          },
-        },
+      screens: {
+        // Named for what they gate: the nav collapses at 780, the header
+        // tagline is dropped at 1160.
+        nav: '780px',
+        tag: '1160px',
       },
-      backgroundImage: {
-        'grid-light': 'linear-gradient(to right, #E2E8F0 1px, transparent 1px), linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)',
-        'grid-dark': 'linear-gradient(to right, #334155 1px, transparent 1px), linear-gradient(to bottom, #334155 1px, transparent 1px)',
-        'grid-small-light': 'linear-gradient(to right, #E2E8F0 1px, transparent 1px), linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)',
-        'grid-small-dark': 'linear-gradient(to right, #334155 1px, transparent 1px), linear-gradient(to bottom, #334155 1px, transparent 1px)',
-        'dot-light': 'radial-gradient(circle, #CBD5E1 1px, transparent 1px)',
-        'dot-dark': 'radial-gradient(circle, #475569 1px, transparent 1px)',
+
+      maxWidth: {
+        page: '1320px',
       },
-      backgroundSize: {
-        'grid-light': '80px 80px',
-        'grid-dark': '80px 80px',
-        'grid-small-light': '40px 40px',
-        'grid-small-dark': '40px 40px',
-        'dot-light': '20px 20px',
-        'dot-dark': '20px 20px',
+
+      borderRadius: {
+        // The system is square-cornered; these exist only for the rare
+        // control that needs the token values.
+        sm: 'var(--radius-sm)',
+        md: 'var(--radius-md)',
+        lg: 'var(--radius-lg)',
+      },
+
+      boxShadow: {
+        sm: 'var(--shadow-sm)',
+        md: 'var(--shadow-md)',
+        lg: 'var(--shadow-lg)',
       },
     },
   },
-  plugins: [addVariablesForColors, require('tailwindcss-animate')],
+  plugins: [require('tailwindcss-animate')],
 };
-
-// This plugin adds each Tailwind color as a global CSS variable, e.g. var(--gray-200).
-function addVariablesForColors({ addBase, theme }: any) {
-  let allColors = flattenColorPalette(theme('colors'));
-  let newVars = Object.fromEntries(Object.entries(allColors).map(([key, val]) => [`--${key}`, val]));
-
-  addBase({
-    ':root': newVars,
-  });
-}

@@ -1,11 +1,28 @@
+import type { Metadata } from 'next';
 
+import { GridBackground } from '@/components/ui/GridBackground';
+import SiteHeader from '@/widgets/SiteHeader';
 import BookForm from '@/widgets/BookForm';
+import SiteFooter from '@/widgets/SiteFooter';
 
-const Index = () => { 
-  return (
-    <section className="z-[5000] min-h-screen w-full bg-bg-1 py-[5vw] opacity-100">
-      <BookForm />
-    </section>
-  );
+export const metadata: Metadata = {
+  title: 'Book a strategy call',
+  description:
+    'Tell us about the seat you are staffing — role, hours, sector and timeline. We come back with a slate of pre-vetted Philippine-based candidates and a number.',
+  alternates: { canonical: '/book' },
 };
-export default Index;
+
+export default function Book() {
+  return (
+    <div className="relative min-h-screen overflow-x-clip">
+      <GridBackground />
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <SiteHeader minimal />
+        <main className="flex-1">
+          <BookForm />
+        </main>
+        <SiteFooter />
+      </div>
+    </div>
+  );
+}

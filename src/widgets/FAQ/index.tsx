@@ -1,75 +1,67 @@
 'use client';
-import { FC, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
 
-import SectionHeader from '@/components/ui/SectionHeader';
-import SectionOpacity from '@/components/ui/SectionOpacity';
+import { useState } from 'react';
+import { Minus, Plus } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+
+import SectionIntro from '@/components/ui/SectionIntro';
 import { FAQ_ITEMS } from '@/data';
 
-interface Props {}
-
-const FAQ: FC<Props> = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+export default function FAQ() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="border-t border-gray-1-light dark:border-gray-1 bg-gradient-to-b from-bg-1-light to-bg-1-light dark:from-bg-1 dark:to-bg-1 py-[6vw] md:py-[4vw]">
-      <SectionOpacity>
-        <div className="container mx-auto px-[12vw] md:px-[4vw] max-w-[1400px]">
-          <SectionHeader 
-            title="FAQ" 
-            description="Got questions? We've got answers. Find everything you need to know about working with our remote professionals and how we can help your business grow."
-          />
-          <div className="pb-[5vw]">
-          <div className="max-w-[70vw] md:max-w-full mx-auto space-y-[1.5vw] md:space-y-[3vw]">
-            {FAQ_ITEMS.map((item, index) => (
-              <div
-                key={index}
-                className="border border-gray-1-light dark:border-gray-1 rounded-[0.5vw] md:rounded-[1vw] overflow-hidden bg-bg-2-light/50 dark:bg-bg-2/50 hover:border-primary-light/50 dark:hover:border-primary/50 transition-colors"
-              >
+    <section id="faq" className="border-t border-divider">
+      <div className="u-wrap py-[clamp(44px,5.5vw,80px)]">
+        <SectionIntro
+          className="mb-[clamp(26px,3.5vw,44px)]"
+          kicker="questions"
+          title="Asked before the call"
+          lead="The four numbers most teams want confirmed before they book: cost, timeline, terms and hours."
+        />
+
+        <div className="border-t border-ink">
+          {FAQ_ITEMS.map((item, i) => {
+            const open = openIndex === i;
+
+            return (
+              <div key={item.question} className={i > 0 ? 'border-t border-divider' : ''}>
                 <button
-                  onClick={() => toggleFAQ(index)}
-                  className="w-full flex items-center justify-between p-[2vw] md:p-[4vw] text-left"
+                  type="button"
+                  onClick={() => setOpenIndex(open ? null : i)}
+                  aria-expanded={open}
+                  className="grid w-full cursor-pointer grid-cols-[44px_minmax(0,1fr)_28px] items-start gap-x-2 bg-transparent py-[22px] text-left lg:grid-cols-[76px_minmax(0,1fr)_28px]"
                 >
-                  <h3 className="text-[1.2vw] lg:text-[1.1vw] md:text-[3.5vw] font-semibold text-text-1-light dark:text-text-1 pr-[2vw]">
+                  <span className="u-num pt-1.5">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="u-heading text-[clamp(19px,2vw,26px)] uppercase leading-[1.08]">
                     {item.question}
-                  </h3>
-                  <motion.div
-                    animate={{ rotate: openIndex === index ? 180 : 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <ChevronDown className="w-[2vw] h-[2vw] md:w-[4vw] md:h-[4vw] text-primary-light dark:text-primary" />
-                  </motion.div>
+                  </span>
+                  <span className="flex h-[26px] items-center justify-end text-accent-700">
+                    {open ? <Minus size={18} strokeWidth={1.5} /> : <Plus size={18} strokeWidth={1.5} />}
+                  </span>
                 </button>
-                <AnimatePresence>
-                  {openIndex === index && (
+
+                <AnimatePresence initial={false}>
+                  {open && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.22, ease: 'easeOut' }}
                       className="overflow-hidden"
                     >
-                      <div className="px-[2vw] pb-[2vw] md:px-[4vw] md:pb-[4vw] pt-0">
-                        <p className="text-[1vw] lg:text-[0.9vw] md:text-[3vw] text-text-1-light/80 dark:text-text-1/80 leading-[1.6]">
-                          {item.answer}
-                        </p>
+                      <div className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-2 pb-[26px] lg:grid-cols-[76px_minmax(0,1fr)]">
+                        <span />
+                        <p className="ink-72 max-w-[62ch] text-[15px] leading-[1.65]">{item.answer}</p>
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
-        </div>
-      </SectionOpacity>
+      </div>
     </section>
   );
-};
-
-export default FAQ;
+}

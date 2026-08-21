@@ -2,32 +2,128 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+/* ════════════════════════════════════════════════════════════════════════
+   Industry — design-system tokens. Steel-blue on a light technical ground,
+   Barlow Condensed over Barlow, blueprint objects: square corners, hairline
+   borders, "+" registration marks. See the design-system readme for the
+   full guidance; every color, font and space below is the source of truth.
+   ════════════════════════════════════════════════════════════════════════ */
 
-  &::selection {
-    @apply bg-primary text-bg-1;
-  }
+:root {
+  --color-bg: #f2f2f3;
+  --color-surface: #e9e9ea;
+  --color-text: #1d1f20;
+  --color-accent: #5980a6;
+  --color-divider: color-mix(in srgb, #1d1f20 16%, transparent);
+
+  /* Tonal ramps — generated in OKLCH on one shared lightness scale, so the
+     same step of any role matches the others in visual value. */
+  --color-neutral-100: #f5f5f8;
+  --color-neutral-200: #e7e7ea;
+  --color-neutral-300: #d4d4d7;
+  --color-neutral-400: #b7b7ba;
+  --color-neutral-500: #98989b;
+  --color-neutral-600: #7a7a7d;
+  --color-neutral-700: #5d5d60;
+  --color-neutral-800: #424244;
+  --color-neutral-900: #2b2b2d;
+
+  --color-accent-100: #eef6ff;
+  --color-accent-200: #d6ebff;
+  --color-accent-300: #b5d9fd;
+  --color-accent-400: #94bce3;
+  --color-accent-500: #749dc4;
+  --color-accent-600: #597ea3;
+  --color-accent-700: #416180;
+  --color-accent-800: #2c455d;
+  --color-accent-900: #1d2d3d;
+
+  --font-heading-weight: 600;
+
+  --space-1: 3.4px;
+  --space-2: 6.8px;
+  --space-3: 10.2px;
+  --space-4: 13.6px;
+  --space-6: 20.4px;
+  --space-8: 27.2px;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 7px;
+
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #2b2b2d 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #2b2b2d 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #2b2b2d 22%, transparent);
 }
 
-html,
-body {
-  font-family: 'Poppins', sans-serif;
-  @apply text-text-1;
+/* Dark ground — the same wireframe, inked on steel instead of paper. */
+html.dark {
+  --color-bg: #17191b;
+  --color-surface: #212528;
+  --color-text: #eceef0;
+  --color-divider: color-mix(in srgb, #eceef0 22%, transparent);
+  --color-accent: #94bce3;
+  --color-accent-300: #b5d9fd;
+  --color-accent-400: #94bce3;
+  --color-accent-600: #b5d9fd;
+  --color-accent-700: #b5d9fd;
+  --color-accent-900: #1d2d3d;
+}
+
+/* ── base ──────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  padding: 0;
+  margin: 0;
 }
 
 html {
-  color-scheme: light dark;
+  color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 html.dark {
   color-scheme: dark;
 }
 
+/* Anchor targets clear the sticky header instead of landing under it. */
+section[id] {
+  scroll-margin-top: 60px;
+}
+
+/* No overflow clipping here: clipping on body makes the document a nested
+   scroll container, which costs a frame on every scroll and weakens sticky
+   positioning. The page wrapper does the horizontal clipping instead. */
 body {
-  @apply bg-bg-1-light dark:bg-bg-1 text-text-1-light dark:text-text-1;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body), 'Barlow', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), 'Barlow Condensed', system-ui, sans-serif;
+  font-weight: var(--font-heading-weight);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -35,63 +131,26 @@ a {
   text-decoration: none;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  .align-center {
-    text-align: center;
-  }
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
+img {
+  display: block;
+  max-width: 100%;
 }
 
-//navigation
-.burger {
-  width: 100%;
-  &::after,
-  &::before {
-    content: '';
-    display: block;
-    height: 0.2vw;
-    width: 40%;
-    margin: auto;
-    background-color: #1C1B1F;
-    position: relative;
-    transition: transform 0.3s;
-  }
-
-  &::after {
-    top: -0.3vw;
-  }
-
-  &::before {
-    top: 0.3vw;
-  }
+figure {
+  margin: 0;
 }
 
-.dark .burger {
-  &::after,
-  &::before {
-    background-color: #404040;
-  }
+:focus {
+  outline: none;
 }
 
-.burgerActive {
-  &::after {
-    transform: rotate(45deg);
-    top: -0.1vw;
-  }
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
 
-  &::before {
-    transform: rotate(-45deg);
-    top: 0px;
-  }
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 input::-webkit-outer-spin-button,
@@ -100,7 +159,427 @@ input::-webkit-inner-spin-button {
   margin: 0;
 }
 
-/* Firefox */
 input[type='number'] {
   -moz-appearance: textfield;
+}
+
+/* ── blueprint frame ───────────────────────────────────────────────────── */
+
+.blueprint {
+  position: relative;
+  border: 1px solid var(--color-divider);
+  border-radius: 0;
+}
+
+.blueprint.duotone {
+  overflow: visible;
+}
+
+.blueprint > .corner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+
+.blueprint > .corner::before,
+.blueprint > .corner::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+.blueprint > .corner::before {
+  left: 5px;
+  top: 0;
+  width: 1px;
+  height: 100%;
+}
+
+.blueprint > .corner::after {
+  top: 5px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.blueprint > .corner.tl {
+  top: -6px;
+  left: -6px;
+}
+
+.blueprint > .corner.tr {
+  top: -6px;
+  right: -6px;
+}
+
+.blueprint > .corner.bl {
+  bottom: -6px;
+  left: -6px;
+}
+
+.blueprint > .corner.br {
+  bottom: -6px;
+  right: -6px;
+}
+
+/* The primary button carries the marks on an accent fill — they read in the
+   background color rather than in ink. */
+.btn-primary > .corner {
+  color: color-mix(in srgb, var(--color-bg) 75%, transparent);
+}
+
+/* ── imagery ───────────────────────────────────────────────────────────── */
+
+.duotone {
+  position: relative;
+  overflow: hidden;
+  /* Contains the blend to this wrapper. Without it the ::after blend group
+     reaches the page's stacking context, so the whole page re-rasterises while
+     scrolling past a photograph. */
+  isolation: isolate;
+}
+
+.duotone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--color-accent);
+  mix-blend-mode: color;
+}
+
+.duotone img {
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* ── buttons ───────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-divider);
+  border-radius: 0;
+  padding: var(--space-2) calc(var(--space-3) * 1.2);
+  /* No color transition here: these colors come from custom properties, and a
+     theme swap changes the property rather than the declaration — Chrome does
+     not re-run the transition, so a transitioned button would keep the old
+     theme's fill. */
+}
+
+.btn svg {
+  display: block;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-600);
+  border-color: var(--color-accent-600);
+}
+
+.btn-primary:active {
+  background: var(--color-accent-700);
+  border-color: var(--color-accent-700);
+}
+
+.btn-secondary:hover {
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+}
+
+.btn-secondary:active {
+  background: color-mix(in srgb, var(--color-text) 14%, transparent);
+}
+
+.btn-ghost {
+  color: var(--color-accent-700);
+  border-color: transparent;
+  padding-inline: var(--space-1);
+}
+
+.btn-ghost:hover {
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
+.btn-ghost:active {
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Uppercase condensed label — every button on the site wears it. */
+.btn-mark {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── tags ──────────────────────────────────────────────────────────────── */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  padding: 3px 10px;
+  border-radius: 0;
+}
+
+.tag-accent {
+  background: var(--color-accent-100);
+  color: var(--color-accent-800);
+}
+
+.tag-neutral {
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-800);
+}
+
+.tag-outline {
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent-700);
+  white-space: nowrap;
+}
+
+/* ── forms ─────────────────────────────────────────────────────────────── */
+
+.field > label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+
+.input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text);
+  caret-color: var(--color-accent);
+  background: transparent;
+  border: 1px solid var(--color-divider);
+  border-radius: 0;
+}
+
+.input:hover {
+  border-color: color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+
+.input:focus-visible {
+  border-color: var(--color-accent);
+  outline-offset: 0;
+}
+
+textarea.input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.radio input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.radio .dot {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border: 1px solid var(--color-divider);
+}
+
+.radio:hover .dot {
+  border-color: var(--color-accent);
+}
+
+.radio input:checked + .dot {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  box-shadow: inset 0 0 0 3px var(--color-bg);
+}
+
+.radio input:focus-visible + .dot {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── layout + type helpers ─────────────────────────────────────────────── */
+
+@layer utilities {
+  .u-wrap {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 64px);
+  }
+
+  .u-heading {
+    font-family: var(--font-heading);
+  }
+
+  /* Section eyebrow — condensed, wide-tracked, accent. */
+  .u-kicker {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-accent-700);
+  }
+
+  /* The same eyebrow reversed onto the steel field. Declared after .u-kicker
+     so it wins the cascade — both are custom utilities. */
+  .u-kicker-paper {
+    color: var(--color-accent-300);
+  }
+
+  /* Spec-sheet row label. */
+  .u-label {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-text) 65%, transparent);
+  }
+
+  .u-h1 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    text-transform: uppercase;
+    font-size: clamp(40px, 6.4vw, 96px);
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+  }
+
+  .u-h2 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    text-transform: uppercase;
+    font-size: clamp(30px, 4vw, 56px);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+  }
+
+  .u-h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    text-transform: uppercase;
+    font-size: clamp(22px, 2.4vw, 34px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+
+  /* Row index — 01, 02, 03. */
+  .u-num {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    color: var(--color-accent-700);
+  }
+
+  .u-figure-caption {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-text) 68%, transparent);
+  }
+
+  /* Ink tints — prefer these over ad-hoc color-mix in markup. */
+  .ink-50 {
+    color: color-mix(in srgb, var(--color-text) 50%, transparent);
+  }
+
+  .ink-55 {
+    color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  }
+
+  .ink-60 {
+    color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  }
+
+  .ink-65 {
+    color: color-mix(in srgb, var(--color-text) 65%, transparent);
+  }
+
+  .ink-68 {
+    color: color-mix(in srgb, var(--color-text) 68%, transparent);
+  }
+
+  .ink-72 {
+    color: color-mix(in srgb, var(--color-text) 72%, transparent);
+  }
+
+  .ink-78 {
+    color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  }
+
+  /* Paper tints — for type reversed onto the accent-900 field. */
+  .paper-72 {
+    color: color-mix(in srgb, #f5f5f8 72%, transparent);
+  }
+
+  .paper-78 {
+    color: color-mix(in srgb, #f5f5f8 78%, transparent);
+  }
+
+  .u-link:hover {
+    color: var(--color-accent-700);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+/* ── brand mark ────────────────────────────────────────────────────────── */
+
+/* The logo is a dark-ink PNG; on the steel ground it is inverted rather than
+   swapped for a second file. */
+html.dark .logo-mark {
+  filter: invert(1) hue-rotate(180deg) brightness(1.45) saturate(0.85);
 }
