@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from '@/data';
 
 /* Routed with the leading slash so the footer works on /book too. */
 const FOOTER_LINKS = [
-  { title: 'The math', href: '/#ledger' },
+  { title: 'The math', href: '/#calculator' },
   { title: 'Process', href: '/#process' },
   { title: 'Questions', href: '/#faq' },
 ];

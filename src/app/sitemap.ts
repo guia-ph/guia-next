@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
-    ...['ledger', 'services', 'standard', 'process', 'sectors', 'faq', 'contact'].map((anchor) => ({
+    ...['services', 'standard', 'process', 'sectors', 'faq', 'calculator', 'contact'].map((anchor) => ({
       url: `${baseUrl}/#${anchor}`,
       lastModified,
       changeFrequency: 'monthly' as const,

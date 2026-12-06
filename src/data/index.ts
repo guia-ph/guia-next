@@ -1,5 +1,5 @@
 export const NAV_ITEMS = [
-  { title: 'The math', link: '#ledger' },
+  { title: 'The math', link: '#calculator' },
   { title: 'Services', link: '#services' },
   { title: 'Standard', link: '#standard' },
   { title: 'Process', link: '#process' },
@@ -8,11 +8,36 @@ export const NAV_ITEMS = [
 
 export const CONTACT_EMAIL = 'guia.va.team@gmail.com';
 
-/* ── the cost model behind the hero ledger ─────────────────────────────── */
+/* ── the savings calculator ────────────────────────────────────────────
+   The calculator works in whichever currency the visitor picks: rates are
+   entered and read back in that currency, with a USD equivalent underneath.
+   `perUsd` is how many units of the currency one US dollar buys — indicative
+   figures for an estimate, not a live feed. Update them when they drift. */
 
-export const GUIA_RATE = 18000;
-export const SALARY_STEPS = [40000, 60000, 80000, 100000, 120000, 150000];
-export const MAX_SEATS = 12;
+export const CALCULATOR_DEFAULTS = {
+  hourlyRate: 30,
+  hoursPerWeek: 40,
+  vaHourlyRate: 10,
+};
+
+export interface Currency {
+  code: string;
+  symbol: string;
+  label: string;
+  perUsd: number;
+}
+
+export const CURRENCIES: Currency[] = [
+  { code: 'USD', symbol: '$', label: 'United States (USD)', perUsd: 1 },
+  { code: 'CAD', symbol: 'CA$', label: 'Canada (CAD)', perUsd: 1.37 },
+  { code: 'GBP', symbol: '£', label: 'United Kingdom (GBP)', perUsd: 0.79 },
+  { code: 'EUR', symbol: '€', label: 'Europe (EUR)', perUsd: 0.92 },
+  { code: 'AUD', symbol: 'A$', label: 'Australia (AUD)', perUsd: 1.52 },
+  { code: 'NZD', symbol: 'NZ$', label: 'New Zealand (NZD)', perUsd: 1.66 },
+  { code: 'SGD', symbol: 'S$', label: 'Singapore (SGD)', perUsd: 1.34 },
+  { code: 'AED', symbol: 'AED ', label: 'United Arab Emirates (AED)', perUsd: 3.67 },
+  { code: 'PHP', symbol: '₱', label: 'Philippines (PHP)', perUsd: 58.5 },
+];
 
 export const HERO_SPECS = [
   { label: 'Onboarding', value: '15–20 business days' },
