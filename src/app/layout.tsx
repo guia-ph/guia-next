@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://guia.team',
     siteName: 'Guia',
-    title: 'Guia — A $60,000 seat, rebuilt for $18,000',
+    title: 'Guia — Remote engineers and operators from the Philippines',
     description:
       'Philippine-based engineers and operators who keep your hours and report into your team. Same scope of work, up to 70% off payroll.',
     images: [
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Guia — A $60,000 seat, rebuilt for $18,000',
+    title: 'Guia — Remote engineers and operators from the Philippines',
     description:
       'Philippine-based engineers and operators who keep your hours and report into your team. Up to 70% off payroll.',
     images: ['/images/twitter-image.jpg'],
@@ -79,9 +79,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code',
-  },
 };
 
 export default function RootLayout({
@@ -92,10 +89,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.json" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

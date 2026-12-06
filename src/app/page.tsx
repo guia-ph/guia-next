@@ -2,13 +2,15 @@ import type { Metadata } from 'next';
 import { PageContent } from '@/components/PageContent';
 import { FAQ_ITEMS } from '@/data';
 
+/* No `title` here on purpose: the landing page takes the root layout's
+   `default`, so the tab reads as the brand rather than "Home | Guia". Every
+   other route sets its own and picks up the "%s | Guia" template. */
 export const metadata: Metadata = {
-  title: 'Home',
   description:
-    'A $60,000 seat, rebuilt for $18,000. Guia staffs Philippine-based engineers, technical VAs and admin professionals who keep your hours and report into your team — month to month, onboarding in 15–20 business days.',
+    'Guia staffs Philippine-based engineers, technical VAs and admin professionals who keep your hours and report into your team — month to month, onboarding in 15–20 business days.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Guia — A $60,000 seat, rebuilt for $18,000',
+    title: 'Guia — Remote engineers and operators from the Philippines',
     description:
       'Philippine-based engineers and operators who keep your hours and report into your team. Same scope of work, up to 70% off payroll.',
     url: 'https://guia.team',
