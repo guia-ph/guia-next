@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 
-/* Colors, fonts and radii all resolve to the Industry tokens declared in
+/* Colors, fonts, radii and shadows all resolve to the tokens declared in
    src/shared/styles/globals.scss, so a theme swap is a variable swap — no
    `dark:` variants needed for anything token-driven. */
 
@@ -12,7 +12,14 @@ module.exports = {
       colors: {
         bg: 'var(--color-bg)',
         surface: 'var(--color-surface)',
+        tile: 'var(--color-tile)',
         ink: 'var(--color-text)',
+        muted: 'var(--color-muted)',
+        edge: 'var(--color-edge)',
+        field: {
+          DEFAULT: 'var(--color-field)',
+          text: 'var(--color-field-text)',
+        },
         divider: 'var(--color-divider)',
         accent: {
           DEFAULT: 'var(--color-accent)',
@@ -40,33 +47,40 @@ module.exports = {
       },
 
       fontFamily: {
-        heading: ['var(--font-heading)'],
+        display: ['var(--font-display)'],
         body: ['var(--font-body)'],
+        mono: ['var(--font-mono)'],
       },
 
       screens: {
-        // Named for what they gate: the nav collapses at 780, the header
-        // tagline is dropped at 1160.
-        nav: '780px',
-        tag: '1160px',
+        // Named for what they gate: the nav collapses at 860, the header
+        // tagline is dropped at 1180.
+        nav: '860px',
+        tag: '1180px',
       },
 
       maxWidth: {
-        page: '1320px',
+        page: '1280px',
       },
 
       borderRadius: {
-        // The system is square-cornered; these exist only for the rare
-        // control that needs the token values.
         sm: 'var(--radius-sm)',
         md: 'var(--radius-md)',
         lg: 'var(--radius-lg)',
+        xl: 'var(--radius-xl)',
+        pill: 'var(--radius-pill)',
       },
 
       boxShadow: {
-        sm: 'var(--shadow-sm)',
-        md: 'var(--shadow-md)',
-        lg: 'var(--shadow-lg)',
+        hard: 'var(--shadow-hard)',
+        'hard-sm': 'var(--shadow-hard-sm)',
+        soft: 'var(--shadow-soft)',
+        lift: 'var(--shadow-lift)',
+      },
+
+      transitionTimingFunction: {
+        ease: 'var(--ease)',
+        spring: 'var(--spring)',
       },
     },
   },

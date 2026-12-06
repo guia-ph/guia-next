@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 
-import Marks from '@/components/ui/Marks';
 import { BOOK_FORM_DEFAULT_STATE, CONTACT_EMAIL, INPUT_FIELDS, RADIO_FIELDS } from '@/data';
 
 export default function BookForm() {
@@ -24,7 +23,7 @@ export default function BookForm() {
 
   return (
     <div className="u-wrap py-[clamp(32px,5vw,72px)]">
-      <Link href="/" className="btn btn-secondary btn-mark mb-[clamp(24px,4vw,44px)] inline-flex px-3 py-2 text-[11px]">
+      <Link href="/" className="btn btn-secondary btn-mark mb-[clamp(24px,4vw,44px)] inline-flex py-2.5 text-[14px]">
         <ArrowLeft size={15} strokeWidth={1.5} />
         Back to site
       </Link>
@@ -34,19 +33,19 @@ export default function BookForm() {
           <p className="u-kicker mb-3.5">request form</p>
           <h1 className="u-h2">Tell us about the seat</h1>
         </div>
-        <p className="ink-68 max-w-[42ch] text-[15px] leading-[1.6]">
+        <p className="max-w-[42ch] text-[15px] leading-[1.65] text-muted">
           Four questions and your details. We come back with a slate and a number — usually inside two business days.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="border-t border-ink">
+      <form onSubmit={handleSubmit} className="border-t border-divider">
         <div className="grid gap-x-[clamp(20px,3vw,48px)] lg:grid-cols-2">
           {RADIO_FIELDS.map((item, i) => (
             <fieldset
               key={item.formKey}
               className={`pb-7 pt-[26px] ${i > 0 ? 'border-t border-divider' : ''} ${i === 1 ? 'lg:border-t-0' : ''}`}
             >
-              <legend className="u-heading mb-4 text-[clamp(19px,2vw,24px)] uppercase leading-[1.08]">
+              <legend className="u-heading mb-4 text-[clamp(19px,2vw,24px)] leading-tight">
                 <span className="u-num mr-3">{String(i + 1).padStart(2, '0')}</span>
                 {item.title}
               </legend>
@@ -100,11 +99,10 @@ export default function BookForm() {
         </div>
 
         <div className="flex flex-wrap items-center gap-5 border-t border-divider pt-7">
-          <button type="submit" className="btn btn-primary btn-mark blueprint px-[26px] py-[14px] text-[13px]">
+          <button type="submit" className="btn btn-primary btn-mark px-7 py-3.5 text-[15px]">
             Send request
-            <Marks />
           </button>
-          <p className="ink-60 text-[13px]">
+          <p className="text-[14px] text-muted">
             {sent ? (
               <>
                 Your mail client is opening with the request. Nothing arrives?{' '}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 import SectionIntro from '@/components/ui/SectionIntro';
@@ -12,32 +12,41 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="border-t border-divider">
-      <div className="u-wrap py-[clamp(44px,5.5vw,80px)]">
+      <div className="u-wrap py-[clamp(52px,6.5vw,96px)]">
         <SectionIntro
-          className="mb-[clamp(26px,3.5vw,44px)]"
+          className="mb-[clamp(30px,4vw,52px)]"
           kicker="questions"
           title="Asked before the call"
           lead="The four numbers most teams want confirmed before they book: cost, timeline, terms and hours."
         />
 
-        <div className="border-t border-ink">
+        <div className="grid gap-2.5">
           {FAQ_ITEMS.map((item, i) => {
             const open = openIndex === i;
 
             return (
-              <div key={item.question} className={i > 0 ? 'border-t border-divider' : ''}>
+              <div
+                key={item.question}
+                className={`rounded-lg border transition-colors duration-200 ease-ease ${
+                  open ? 'border-accent-300 bg-surface' : 'border-divider bg-bg hover:border-neutral-400'
+                }`}
+              >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(open ? null : i)}
                   aria-expanded={open}
-                  className="grid w-full cursor-pointer grid-cols-[44px_minmax(0,1fr)_28px] items-start gap-x-2 bg-transparent py-[22px] text-left lg:grid-cols-[76px_minmax(0,1fr)_28px]"
+                  className="flex w-full cursor-pointer items-center gap-4 bg-transparent p-[clamp(18px,2vw,24px)] text-left"
                 >
-                  <span className="u-num pt-1.5">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="u-heading text-[clamp(19px,2vw,26px)] uppercase leading-[1.08]">
-                    {item.question}
-                  </span>
-                  <span className="flex h-[26px] items-center justify-end text-accent-700">
-                    {open ? <Minus size={18} strokeWidth={1.5} /> : <Plus size={18} strokeWidth={1.5} />}
+                  <span className="u-num flex-none">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="u-heading flex-1 text-[clamp(17px,1.7vw,23px)] leading-tight">{item.question}</span>
+                  {/* One icon rotated rather than two swapped, so the state
+                      change animates instead of popping. */}
+                  <span
+                    className={`flex h-8 w-8 flex-none items-center justify-center rounded-pill border border-divider transition-transform duration-200 ease-ease ${
+                      open ? 'rotate-45 border-accent bg-accent text-white' : 'text-muted'
+                    }`}
+                  >
+                    <Plus size={16} strokeWidth={2} />
                   </span>
                 </button>
 
@@ -50,10 +59,9 @@ export default function FAQ() {
                       transition={{ duration: 0.22, ease: 'easeOut' }}
                       className="overflow-hidden"
                     >
-                      <div className="grid grid-cols-[44px_minmax(0,1fr)] gap-x-2 pb-[26px] lg:grid-cols-[76px_minmax(0,1fr)]">
-                        <span />
-                        <p className="ink-72 max-w-[62ch] text-[15px] leading-[1.65]">{item.answer}</p>
-                      </div>
+                      <p className="max-w-[68ch] px-[clamp(18px,2vw,24px)] pb-[clamp(20px,2.2vw,26px)] pl-[clamp(46px,5vw,60px)] text-[15px] leading-[1.7] text-muted">
+                        {item.answer}
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>

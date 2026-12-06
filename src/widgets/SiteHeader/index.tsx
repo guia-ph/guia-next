@@ -3,9 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 
-import Marks from '@/components/ui/Marks';
 import { useTheme } from '@/contexts/ThemeContext';
 import { NAV_ITEMS } from '@/data';
 
@@ -20,83 +19,93 @@ export default function SiteHeader({ minimal = false }: Props) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-divider bg-bg">
-      <div className="u-wrap flex items-center gap-3 py-[13px] tag:gap-9">
-        <Link href="/" aria-label="Guia — home" className="flex-none">
+    /* The bar floats rather than spanning: three pills over the page, with the
+       grain and content scrolling beneath them. */
+    <header className="sticky top-0 z-50 pt-[clamp(12px,1.6vw,20px)]">
+      <div className="u-wrap flex items-center gap-3">
+        <Link
+          href="/"
+          aria-label="Guia — home"
+          className="flex flex-none items-center gap-3 rounded-pill border-2 border-edge bg-bg px-4 py-2.5 shadow-hard transition-[transform,box-shadow] duration-150 ease-ease hover:translate-y-[2px] hover:shadow-hard-sm"
+        >
           <Image
             src="/guia-logo.png"
             alt="Guia"
             width={120}
             height={19}
             priority
-            className="logo-mark h-[19px] w-auto"
+            className="logo-mark h-[17px] w-auto"
           />
+          <span className="u-mono hidden whitespace-nowrap border-l border-divider pl-3 text-[10.5px] uppercase tracking-[0.1em] text-muted tag:inline-block">
+            Philippines
+          </span>
         </Link>
 
-        <span className="u-heading ink-55 hidden whitespace-nowrap border-l border-divider pl-9 text-[11px] uppercase tracking-[0.2em] tag:inline-block">
-          Remote staffing · Philippines
-        </span>
-
         {!minimal && (
-          <nav className="u-heading ml-auto hidden items-center gap-[clamp(11px,1.7vw,28px)] whitespace-nowrap text-[12px] uppercase tracking-[0.12em] nav:flex">
+          <nav className="mx-auto hidden items-center rounded-pill border-2 border-edge bg-bg px-1.5 py-1.5 shadow-hard nav:flex">
             {NAV_ITEMS.map((item) => (
-              <a key={item.link} href={item.link} className="u-link">
+              <a
+                key={item.link}
+                href={item.link}
+                className="rounded-pill px-3.5 py-2 text-[14px] font-medium text-muted transition-colors duration-150 ease-ease hover:bg-surface hover:text-ink"
+              >
                 {item.title}
               </a>
             ))}
           </nav>
         )}
 
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label="Toggle color theme"
-          className={`btn btn-secondary u-heading flex-none whitespace-nowrap px-3 py-[9px] text-[11px] uppercase tracking-[0.14em] ${
-            minimal ? 'ml-auto' : 'ml-auto nav:ml-0'
-          }`}
+        <div
+          className={`flex flex-none items-center gap-2 ${minimal ? 'ml-auto' : 'nav:ml-0'} ${minimal ? '' : 'ml-auto'}`}
         >
-          {mounted && theme === 'dark' ? 'Light' : 'Dark'}
-        </button>
-
-        {minimal ? (
-          <Link
-            href="/"
-            className="btn btn-secondary btn-mark hidden flex-none whitespace-nowrap px-4 py-[9px] text-[12px] nav:inline-flex"
-          >
-            Back to site
-          </Link>
-        ) : (
-          <a
-            href="#contact"
-            className="btn btn-primary btn-mark blueprint hidden flex-none whitespace-nowrap px-4 py-[9px] text-[12px] nav:inline-flex"
-          >
-            Book a call
-            <Marks />
-          </a>
-        )}
-
-        {!minimal && (
           <button
             type="button"
-            onClick={() => setOpen((prev) => !prev)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            className="btn btn-secondary btn-icon flex-none nav:hidden"
+            onClick={toggleTheme}
+            aria-label="Toggle colour theme"
+            className="btn btn-secondary btn-icon"
           >
-            {open ? <X size={17} strokeWidth={1.5} /> : <Menu size={17} strokeWidth={1.5} />}
+            {mounted && theme === 'dark' ? <Sun size={17} strokeWidth={2} /> : <Moon size={17} strokeWidth={2} />}
           </button>
-        )}
+
+          {minimal ? (
+            <Link
+              href="/"
+              className="btn btn-secondary btn-mark hidden whitespace-nowrap py-2.5 text-[14px] nav:inline-flex"
+            >
+              Back to site
+            </Link>
+          ) : (
+            <a
+              href="#contact"
+              className="btn btn-primary btn-mark hidden whitespace-nowrap py-2.5 text-[14px] nav:inline-flex"
+            >
+              Book a call
+            </a>
+          )}
+
+          {!minimal && (
+            <button
+              type="button"
+              onClick={() => setOpen((prev) => !prev)}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              className="btn btn-secondary btn-icon nav:hidden"
+            >
+              {open ? <X size={17} strokeWidth={2} /> : <Menu size={17} strokeWidth={2} />}
+            </button>
+          )}
+        </div>
       </div>
 
       {!minimal && open && (
-        <nav className="border-t border-divider nav:hidden">
-          <div className="u-wrap py-2">
+        <div className="u-wrap mt-2.5 nav:hidden">
+          <nav className="rounded-lg border-2 border-edge bg-bg p-2 shadow-hard">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.link}
                 href={item.link}
                 onClick={() => setOpen(false)}
-                className="u-heading block border-b border-divider py-3 text-[13px] uppercase tracking-[0.16em] last:border-b-0"
+                className="block rounded-md px-3.5 py-3 text-[15px] font-medium text-muted hover:bg-surface hover:text-ink"
               >
                 {item.title}
               </a>
@@ -104,13 +113,12 @@ export default function SiteHeader({ minimal = false }: Props) {
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="btn btn-primary btn-mark blueprint mb-2 mt-4 w-full px-4 py-3 text-[12px]"
+              className="btn btn-primary btn-mark mt-2 w-full py-3 text-[15px]"
             >
               Book a call
-              <Marks />
             </a>
-          </div>
-        </nav>
+          </nav>
+        </div>
       )}
     </header>
   );

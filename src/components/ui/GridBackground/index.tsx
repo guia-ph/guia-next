@@ -15,7 +15,7 @@ export function GridBackground() {
       className="pointer-events-none fixed inset-0 z-0 mx-auto max-w-page"
       style={{
         backgroundImage:
-          'repeating-linear-gradient(to right, color-mix(in srgb, var(--color-text) 6%, transparent) 0 1px, transparent 1px 25%)',
+          'repeating-linear-gradient(to right, color-mix(in srgb, var(--color-text) 4%, transparent) 0 1px, transparent 1px 25%)',
         backgroundSize: '100% 100%',
       }}
     />

@@ -1,51 +1,48 @@
 import Link from 'next/link';
 
-import Marks from '@/components/ui/Marks';
 import { CONTACT_SPECS } from '@/data';
 
 export default function Contact() {
   return (
-    <section id="contact" className="border-t border-ink">
-      <div className="u-wrap grid items-start gap-[clamp(28px,4vw,64px)] py-[clamp(44px,5.5vw,80px)] lg:grid-cols-2">
-        <div>
-          <p className="u-kicker mb-[18px]">next step</p>
-          <h2 className="u-heading mb-5 text-[clamp(32px,5vw,72px)] uppercase leading-[0.94] tracking-[-0.015em]">
-            Thirty minutes,
-            <br />
-            one number.
-          </h2>
-          <p className="ink-72 mb-7 max-w-[44ch] text-[16px] leading-[1.6]">
-            Bring the roles you&rsquo;re thinking about and your current salary line. You&rsquo;ll leave the call
-            knowing what the same work costs through Guia — and what it would take to start.
-          </p>
-          <Link
-            href="/book"
-            className="btn btn-primary btn-mark blueprint whitespace-nowrap px-[26px] py-[15px] text-[13px]"
-          >
-            Book a strategy call
-            <Marks />
-          </Link>
-        </div>
+    <section id="contact" className="border-t border-divider">
+      <div className="u-wrap py-[clamp(52px,6.5vw,96px)]">
+        <div className="blueprint grid items-start gap-[clamp(28px,4vw,56px)] bg-surface p-[clamp(26px,3.4vw,56px)] lg:grid-cols-2">
+          <div>
+            <p className="u-kicker mb-6">next step</p>
+            <h2 className="u-h2 mb-5">
+              Thirty minutes,
+              <br />
+              one number.
+            </h2>
+            <p className="mb-9 max-w-[44ch] text-[16px] leading-[1.65] text-muted">
+              Bring the roles you&rsquo;re thinking about and your current salary line. You&rsquo;ll leave the call
+              knowing what the same work costs through Guia — and what it would take to start.
+            </p>
+            <Link href="/book" className="btn btn-primary btn-mark whitespace-nowrap px-7 py-3.5 text-[15px]">
+              Book a strategy call
+            </Link>
+          </div>
 
-        <dl className="border-t border-divider">
-          {CONTACT_SPECS.map((row) => (
-            <div
-              key={row.label}
-              className="grid gap-x-5 border-b border-divider py-[18px] sm:grid-cols-[130px_minmax(0,1fr)]"
-            >
-              <dt className="u-label pt-1 tracking-[0.18em]">{row.label}</dt>
-              <dd className="u-heading text-[22px] leading-[1.15]">
-                {row.href ? (
-                  <a href={row.href} className="u-link break-words">
-                    {row.value}
-                  </a>
-                ) : (
-                  row.value
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
+          <dl className="grid gap-2.5">
+            {CONTACT_SPECS.map((row) => (
+              <div
+                key={row.label}
+                className="grid gap-x-5 rounded-md bg-bg p-[18px] shadow-soft sm:grid-cols-[112px_minmax(0,1fr)] sm:items-baseline"
+              >
+                <dt className="u-label mb-1.5 sm:mb-0">{row.label}</dt>
+                <dd className="u-heading text-[18px] leading-snug">
+                  {row.href ? (
+                    <a href={row.href} className="u-link break-words">
+                      {row.value}
+                    </a>
+                  ) : (
+                    row.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );
