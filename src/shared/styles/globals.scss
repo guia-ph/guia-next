@@ -30,6 +30,14 @@
   --color-field: #141414;
   --color-field-text: #fafaf9;
 
+  /* The accent field — a panel flooded with the brand blue. Type on it is
+     paper here; on the dark theme the blue lightens and white would fall to
+     about 3:1, so it flips to ink there instead. The edge is the deep blue
+     the hard shadow is cast in, which is what lets a button sit on the field
+     and still lift off it. */
+  --color-on-accent: #ffffff;
+  --color-accent-edge: #101f7a;
+
   --color-accent-100: #eef0ff;
   --color-accent-200: #dbe0ff;
   --color-accent-300: #b6c0ff;
@@ -93,6 +101,9 @@ html.dark {
 
   --color-field: #060708;
   --color-field-text: #f4f4f2;
+
+  --color-on-accent: #11131a;
+  --color-accent-edge: #1b2566;
 
   --color-accent-100: #161a33;
   --color-accent-200: #1d2550;
@@ -251,6 +262,18 @@ input[type='number'] {
   display: none;
 }
 
+/* The accent panel. Redefining --color-edge on the element itself is what
+   makes its contents adapt: the hard shadow resolves through that variable,
+   so every button, chip and bordered thing inside picks up the field's deep
+   blue instead of page ink, without being told it is on a field. */
+.field-accent {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  --color-edge: var(--color-accent-edge);
+  --color-divider: color-mix(in srgb, var(--color-on-accent) 28%, transparent);
+  --color-muted: color-mix(in srgb, var(--color-on-accent) 76%, transparent);
+}
+
 /* ── buttons ───────────────────────────────────────────────────────────── */
 
 .btn {
@@ -332,6 +355,24 @@ html.dark .btn-primary {
   transform: none;
   box-shadow: none;
   background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+/* For the accent field: the primary button would be blue on blue there. This
+   flips the fill and casts the shadow in the field's own deep tone. */
+.btn-invert {
+  background: var(--color-on-accent);
+  border-color: var(--color-accent-edge);
+  color: var(--color-accent);
+  box-shadow: 0 4px 0 0 var(--color-accent-edge);
+}
+
+.btn-invert:hover {
+  background: var(--color-on-accent);
+  box-shadow: 0 2px 0 0 var(--color-accent-edge);
+}
+
+.btn-invert:active {
+  box-shadow: 0 0 0 0 var(--color-accent-edge);
 }
 
 .btn-icon {

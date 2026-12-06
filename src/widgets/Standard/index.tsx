@@ -1,5 +1,3 @@
-import Image from 'next/image';
-
 import SectionIntro from '@/components/ui/SectionIntro';
 import { STANDARDS } from '@/data';
 
@@ -27,23 +25,21 @@ export default function Standard() {
         </div>
       </div>
 
-      {/* A 3:2 source in a band that reaches 6:1, so the vertical crop is
-          severe. The figures start at 32.5% of the frame — everything above is
-          bare wall — and their faces run to roughly 57%, so the window is held
-          at 45% rather than centred. Past ~1900px wide the band is shorter than
-          the faces are tall and the crop begins to bite; a wider original would
-          be the fix, this one upscales from 1264px. */}
-      <div className="u-wrap pb-[clamp(44px,5vw,72px)]">
-        <figure className="duotone">
-          <Image
-            src="/images/team-lineup.jpg"
-            alt="A team standing shoulder to shoulder, turned towards the camera"
-            width={1264}
-            height={842}
-            sizes="100vw"
-            className="h-[clamp(180px,26vw,320px)] w-full object-cover object-[center_45%]"
-          />
-        </figure>
+      {/* A blue panel where the photo band used to be, on the same footprint.
+          It points at the contact section rather than straight to /book: the
+          reader is halfway down and still weighing it up, so the next step is
+          the pitch at the foot of the page, not the form. */}
+      <div className="u-wrap pb-[clamp(52px,6.5vw,96px)]">
+        <div className="field-accent flex flex-col items-center gap-6 rounded-xl px-6 py-[clamp(44px,5.5vw,76px)] text-center">
+          <h2 className="u-h2 max-w-[18ch]">Seen enough to put a number on it?</h2>
+          <p className="max-w-[46ch] text-[16px] leading-[1.6] text-muted">
+            Thirty minutes on your hours and your salary line, and you leave with the figure — whether or not you hire
+            us.
+          </p>
+          <a href="#contact" className="btn btn-invert btn-mark mt-1 whitespace-nowrap px-7 py-3.5 text-[15px]">
+            Book a strategy call
+          </a>
+        </div>
       </div>
     </section>
   );
