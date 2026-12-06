@@ -21,11 +21,13 @@ export default function Process() {
         </p>
         <figure className="blueprint duotone">
           <Marks />
+          {/* 2:3 source in a 4:5 frame, so object-cover trims the blinds above
+              and the table below and leaves the group centred. */}
           <Image
-            src="/images/group-photo-1.jpg"
-            alt="Remote team at work"
-            width={1200}
-            height={1500}
+            src="/images/team-review.jpg"
+            alt="Four colleagues gathered around a laptop, reviewing work together"
+            width={1333}
+            height={2000}
             sizes="(max-width: 1024px) 100vw, 40vw"
             className="aspect-[4/5] w-full object-cover"
           />
