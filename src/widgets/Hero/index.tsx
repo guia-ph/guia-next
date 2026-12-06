@@ -1,3 +1,4 @@
+import CanvasText from '@/components/ui/CanvasText';
 import { HERO_SPECS, SERVICES } from '@/data';
 
 /**
@@ -15,10 +16,12 @@ export default function Hero() {
           column edge it shares with the card. */}
       <div className="text-center lg:text-left">
         <p className="u-kicker mb-6">Remote staffing · Philippines</p>
+        {/* The highlight runs larger than its neighbours, so the line it sits
+            on needs its own leading — otherwise it crowds the line above. */}
         <h1 className="u-h1 mb-7">
           The same seat,
           <br />
-          <span className="text-accent">a fraction</span>
+          <CanvasText text="a fraction" className="my-[0.06em] text-[1.14em] leading-[1.06]" />
           <br />
           of the payroll.
         </h1>
