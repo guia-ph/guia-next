@@ -36,16 +36,20 @@ export default function Standard() {
         </div>
       </div>
 
-      {/* The source file is only 480×270, so it is upscaled across the band —
-          swap in a wider original when one exists. */}
+      {/* A 3:2 source in a band that reaches 6:1, so the vertical crop is
+          severe. The figures start at 32.5% of the frame — everything above is
+          bare wall — and their faces run to roughly 57%, so the window is held
+          at 45% rather than centred. Past ~1900px wide the band is shorter than
+          the faces are tall and the crop begins to bite; a wider original would
+          be the fix, this one upscales from 1264px. */}
       <figure className="duotone border-y border-divider">
         <Image
-          src="/images/hands_v2.jpg"
-          alt="Guia team at work"
-          width={480}
-          height={270}
+          src="/images/team-lineup.jpg"
+          alt="A team standing shoulder to shoulder, turned towards the camera"
+          width={1264}
+          height={842}
           sizes="100vw"
-          className="h-[clamp(180px,26vw,320px)] w-full object-cover"
+          className="h-[clamp(180px,26vw,320px)] w-full object-cover object-[center_45%]"
         />
       </figure>
     </section>
