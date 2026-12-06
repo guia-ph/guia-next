@@ -10,8 +10,10 @@ export default function Hero() {
       id="hero"
       className="u-wrap grid items-center gap-[clamp(32px,5vw,72px)] py-[clamp(48px,7vw,104px)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]"
     >
-      {/* the pitch */}
-      <div>
+      {/* The pitch is centred until the hero splits into two columns; once the
+          index card sits alongside it, centred copy would float away from the
+          column edge it shares with the card. */}
+      <div className="text-center lg:text-left">
         <p className="u-kicker mb-6">Remote staffing · Philippines</p>
         <h1 className="u-h1 mb-7">
           The same seat,
@@ -20,11 +22,11 @@ export default function Hero() {
           <br />
           of the payroll.
         </h1>
-        <p className="mb-9 max-w-[48ch] text-[17px] leading-[1.65] text-muted">
+        <p className="mx-auto mb-9 max-w-[48ch] text-[17px] leading-[1.65] text-muted lg:mx-0">
           Guia staffs Philippine-based engineers and operators — developers, technical VAs and admin professionals who
           keep your hours and report into your team. Same scope of work, without the local payroll line.
         </p>
-        <div className="mb-[clamp(34px,4vw,48px)] flex flex-wrap gap-3">
+        <div className="mb-[clamp(34px,4vw,48px)] flex flex-wrap justify-center gap-3 lg:justify-start">
           <a href="#contact" className="btn btn-primary btn-mark whitespace-nowrap px-7 py-3.5 text-[15px]">
             Book a strategy call
           </a>

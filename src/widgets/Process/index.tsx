@@ -1,5 +1,6 @@
 import Image from 'next/image';
 
+import ProcessScene from '@/components/ui/ProcessScene';
 import { PROCESS_STEPS } from '@/data';
 
 export default function Process() {
@@ -33,15 +34,18 @@ export default function Process() {
         <figcaption className="u-figure-caption mt-3.5">A staffed team, mid-week</figcaption>
       </div>
 
-      <ol className="grid gap-3.5">
+      {/* Two up at lg so each scene gets a box it can fill; the steps still
+          read in order down the column pairs. */}
+      <ol className="grid gap-3.5 sm:grid-cols-2">
         {PROCESS_STEPS.map((step) => (
           <li
             key={step.number}
-            className="blueprint bg-surface p-[clamp(22px,2.4vw,32px)] transition-[transform,box-shadow] duration-200 ease-ease hover:-translate-y-1 hover:shadow-lift"
+            className="blueprint flex flex-col bg-surface p-[clamp(22px,2.4vw,30px)] transition-[transform,box-shadow] duration-200 ease-ease hover:-translate-y-1 hover:shadow-lift"
           >
-            <span className="u-num mb-4 block">{step.number}</span>
+            <ProcessScene step={step.number} />
+            <span className="u-num mb-3 block">{step.number}</span>
             <h3 className="u-h3 mb-3">{step.title}</h3>
-            <p className="max-w-[58ch] text-[15px] leading-[1.65] text-muted">{step.description}</p>
+            <p className="text-[15px] leading-[1.65] text-muted">{step.description}</p>
           </li>
         ))}
       </ol>

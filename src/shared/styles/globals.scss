@@ -520,6 +520,141 @@ select.input {
   animation-play-state: paused;
 }
 
+/* ── process scenes ────────────────────────────────────────────────────── */
+
+/* Small looping diagrams drawn from the system's own parts — pills, bars,
+   mono labels — rather than icons. Each runs on one shared clock length so
+   the four cards drift in and out of phase instead of pulsing in unison,
+   which would read as a strobe down the column. */
+
+/* r=42 gives a circumference of ~264; the dash is wound back to leave a
+   small gap so the arc reads as a dial rather than a closed ring. */
+@keyframes scene-dial {
+  0% {
+    stroke-dashoffset: 264;
+  }
+  55%,
+  100% {
+    stroke-dashoffset: 46;
+  }
+}
+
+@keyframes scene-pop {
+  0%,
+  48% {
+    opacity: 0;
+    transform: translateY(7px) scale(0.9);
+  }
+  62%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scene-fill {
+  0% {
+    width: 6%;
+  }
+  70%,
+  100% {
+    width: 100%;
+  }
+}
+
+/* The selection ring steps down the slate and settles on the last row. */
+@keyframes scene-step {
+  0%,
+  12% {
+    transform: translateY(0);
+  }
+  28%,
+  40% {
+    transform: translateY(100%);
+  }
+  56%,
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@keyframes scene-pulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes scene-dash {
+  to {
+    background-position-x: 9px;
+  }
+}
+
+/* The dashed connector, painted rather than drawn. neutral-400 instead of the
+   divider token: divider on the card's surface is a 2% step and reads as
+   nothing. */
+.scene-wire {
+  background-image: repeating-linear-gradient(to right, var(--color-neutral-400) 0 4px, transparent 4px 9px);
+  animation: scene-dash 1.4s linear infinite;
+}
+
+@keyframes scene-lit {
+  0%,
+  20% {
+    border-color: var(--color-divider);
+    color: var(--color-muted);
+  }
+  34%,
+  100% {
+    border-color: var(--color-accent-300);
+    color: var(--color-accent-700);
+  }
+}
+
+.scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(124px, 14vw, 156px);
+  margin-bottom: clamp(18px, 2vw, 24px);
+}
+
+.scene-dial {
+  stroke-dasharray: 264;
+  animation: scene-dial 6s var(--ease) infinite;
+}
+
+.scene-pop {
+  animation: scene-pop 6s var(--spring) infinite;
+}
+
+.scene-fill {
+  animation: scene-fill 6s var(--ease) infinite;
+}
+
+.scene-step {
+  animation: scene-step 6s var(--ease) infinite;
+}
+
+.scene-dash {
+  stroke-dasharray: 4 5;
+  animation: scene-dash 1.6s linear infinite;
+}
+
+.scene-lit {
+  animation: scene-lit 6s var(--ease) infinite;
+}
+
+.scene-ring {
+  animation: scene-pulse 2.6s var(--ease) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee {
     animation: none;
@@ -527,6 +662,34 @@ select.input {
 
   .btn {
     transition: none;
+  }
+
+  /* The scenes are built to read as a finished still, so dropping the
+     animation leaves a legible diagram rather than an empty frame. */
+  .scene-dial,
+  .scene-pop,
+  .scene-fill,
+  .scene-step,
+  .scene-wire,
+  .scene-lit,
+  .scene-ring {
+    animation: none;
+  }
+
+  .scene-dial {
+    stroke-dashoffset: 46;
+  }
+
+  .scene-fill {
+    width: 100%;
+  }
+
+  .scene-step {
+    transform: translateY(200%);
+  }
+
+  .scene-ring {
+    opacity: 0;
   }
 }
 
@@ -570,8 +733,11 @@ select.input {
     padding: 5px 12px;
   }
 
+  /* Literal values, not accent steps: this chip only ever sits on the ink
+     field, which is dark in both themes, so a token that inverts for dark
+     mode turns it navy-on-black and the label disappears. */
   .u-kicker-paper {
-    color: var(--color-accent-200);
+    color: #c6ceff;
     background: rgba(255, 255, 255, 0.12);
   }
 
@@ -583,12 +749,23 @@ select.input {
     color: var(--color-muted);
   }
 
+  /* Two ranges rather than one, because the headline lives in a different
+     box either side of the breakpoint. Below lg it has the full page width,
+     so it scales with the viewport and runs large. From lg it sits in a
+     grid column a little over a third of the page, where that same curve
+     would overrun the column and break the line mid-phrase. */
   .u-h1 {
     font-family: var(--font-display);
     font-weight: var(--font-display-weight);
-    font-size: clamp(38px, 5.2vw, 72px);
+    font-size: clamp(40px, 12vw, 76px);
     line-height: 0.98;
     letter-spacing: -0.03em;
+  }
+
+  @media (min-width: 1024px) {
+    .u-h1 {
+      font-size: clamp(52px, 5vw, 72px);
+    }
   }
 
   .u-h2 {

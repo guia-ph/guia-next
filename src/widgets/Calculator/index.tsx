@@ -106,10 +106,33 @@ export default function Calculator() {
   );
 
   const overview = [
-    { label: 'Weekly savings', value: figures.weeklySaved, size: 'text-[clamp(24px,2.6vw,32px)]', accent: false },
-    { label: 'Monthly savings', value: figures.monthlySaved, size: 'text-[clamp(24px,2.6vw,32px)]', accent: false },
-    { label: 'Annual savings', value: figures.annualSaved, size: 'text-[clamp(30px,3.4vw,44px)]', accent: true },
+    { label: 'Weekly savings', value: figures.weeklySaved, accent: false },
+    { label: 'Monthly savings', value: figures.monthlySaved, accent: false },
+    { label: 'Annual savings', value: figures.annualSaved, accent: true },
   ];
+
+  /* Annual is both the largest type and the largest number, which is why it
+     was the one running past its edge: a third of the panel cannot hold eight
+     digits at 44px. It takes the full row instead, and the two smaller
+     figures share the row above.
+
+     The step-down below is the backstop for what the extra width still does
+     not cover — a long currency code, a narrow viewport, a rate someone types
+     to see what happens. All three figures step together off the longest of
+     them so they stay a set rather than drifting out of proportion. */
+  const longestFigure = Math.max(...overview.map((item) => formatMoney(item.value, currency.code).length));
+  const sizeStep = longestFigure <= 8 ? 0 : longestFigure <= 11 ? 1 : longestFigure <= 14 ? 2 : 3;
+  const FIGURE_SIZES = [
+    { base: 'text-[clamp(24px,2.6vw,32px)]', lead: 'text-[clamp(30px,3.6vw,46px)]' },
+    { base: 'text-[clamp(20px,2.2vw,26px)]', lead: 'text-[clamp(26px,3.2vw,40px)]' },
+    { base: 'text-[clamp(17px,1.9vw,21px)]', lead: 'text-[clamp(21px,2.6vw,32px)]' },
+    { base: 'text-[clamp(15px,1.6vw,18px)]', lead: 'text-[clamp(18px,2.1vw,26px)]' },
+  ];
+  const figureSize = (lead: boolean) => (lead ? FIGURE_SIZES[sizeStep].lead : FIGURE_SIZES[sizeStep].base);
+
+  /* The breakdown rows put label and figure on one line, so the figure keeps
+     its own width and the label gives way instead. */
+  const breakdownSize = ['text-[22px]', 'text-[20px]', 'text-[17px]', 'text-[15px]'][sizeStep];
 
   const breakdown = [
     { label: 'Current weekly cost', value: figures.currentWeekly, accent: false },
@@ -204,11 +227,18 @@ export default function Calculator() {
                 {savedBadge}
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2">
                 {overview.map((item) => (
-                  <div key={item.label} className="rounded-md bg-surface p-5">
+                  <div
+                    key={item.label}
+                    className={`min-w-0 rounded-md bg-surface p-5 ${item.accent ? 'sm:col-span-2' : ''}`}
+                  >
                     <p className="u-label mb-2.5">{item.label}</p>
-                    <p className={`u-heading leading-[0.95] ${item.size} ${item.accent ? 'text-accent' : ''}`}>
+                    <p
+                      className={`u-heading tabular-nums leading-[0.95] ${figureSize(item.accent)} ${
+                        item.accent ? 'text-accent' : ''
+                      }`}
+                    >
                       {formatMoney(item.value, currency.code)}
                     </p>
                     {usdLine(item.value)}
@@ -229,9 +259,13 @@ export default function Calculator() {
                     key={row.label}
                     className="flex items-baseline justify-between gap-4 border-b border-divider py-4"
                   >
-                    <dt className="u-label">{row.label}</dt>
-                    <dd className="text-right">
-                      <span className={`u-heading text-[22px] leading-none ${row.accent ? 'text-accent' : ''}`}>
+                    <dt className="u-label min-w-0">{row.label}</dt>
+                    <dd className="flex-none text-right">
+                      <span
+                        className={`u-heading tabular-nums leading-none ${breakdownSize} ${
+                          row.accent ? 'text-accent' : ''
+                        }`}
+                      >
                         {formatMoney(row.value, currency.code)}
                       </span>
                       {usdLine(row.value)}
